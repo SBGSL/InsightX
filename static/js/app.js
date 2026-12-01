@@ -412,7 +412,7 @@ let _thisMonthMode = false;
       _thisMonthMode = true;
       const firstOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
       fromInput.value = fmt8601(firstOfMonth);
-      toInput.value   = fmt8601(yesterday);
+      toInput.value   = fmt8601(today);
       fromInput.readOnly = true;
       toInput.readOnly   = true;
       fromInput.classList.add('readonly-date');
