@@ -302,7 +302,7 @@ def _upload():
     try:
         file_bytes = io.BytesIO(file.read())
         wb = openpyxl.load_workbook(file_bytes, data_only=True)
-        ws = wb.active
+        ws = wb['Data'] if 'Data' in wb.sheetnames else wb.active
     except Exception as e:
         return jsonify({'error': f'Cannot read file: {e}'}), 400
 
