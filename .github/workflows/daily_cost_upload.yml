@@ -1,0 +1,37 @@
+name: Daily Azure Cost Upload
+
+on:
+  schedule:
+    - cron: '30 20 * * *'   # 02:00 IST = 20:30 UTC
+  workflow_dispatch:         # allow manual trigger from GitHub UI
+    inputs:
+      date:
+        description: 'Date to fetch (YYYY-MM-DD). Leave blank for yesterday.'
+        required: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install azure-identity requests openpyxl python-dotenv
+
+      - name: Run upload script
+        env:
+          AZURE_TENANT_ID:       ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID:       ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET:   ${{ secrets.AZURE_CLIENT_SECRET }}
+          AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          INSIGHTX_URL:          ${{ secrets.INSIGHTX_URL }}
+        run: |
+          if [ -n "${{ github.event.inputs.date }}" ]; then
+            python scripts/auto_upload.py "${{ github.event.inputs.date }}"
+          else
+            python scripts/auto_upload.py
+          fi
