@@ -1,8 +1,8 @@
 name: Daily Azure Cost Upload
 
 on:
-  schedule:
-    - cron: '30 20 * * *'   # 02:00 IST = 20:30 UTC
+  # schedule:
+  #   - cron: '30 20 * * *'   # 02:00 IST = 20:30 UTC  (paused — re-enable after secrets are set)
   workflow_dispatch:         # allow manual trigger from GitHub UI
     inputs:
       date:
